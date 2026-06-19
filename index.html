@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Гостиница "Уют" | Официальный сайт</title>
+    <style>
+        /* ===== ОБНУЛЕНИЕ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== ШАПКА ===== */
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+        }
+
+        .burger {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        .nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+
+        .nav a:hover {
+            color: #f1c40f;
+        }
+
+        /* ===== ГЛАВНЫЙ ЭКРАН (HERO) ===== */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200');
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* ===== КНОПКИ ===== */
+        .btn-primary,
+        .btn-secondary {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: #f1c40f;
+            color: #333;
+        }
+
+        .btn-primary:hover {
+            background: #e67e22;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #2980b9;
+        }
+
+        /* ===== НОМЕРА ===== */
+        .rooms-section {
+            padding: 4rem 0;
+        }
+
+        .rooms-section h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .room-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .room-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .room-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .room-info {
+            padding: 1.5rem;
+        }
+
+        .room-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .room-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #e67e22;
+            margin: 1rem 0;
+        }
+
+        /* ===== ФОРМА БРОНИРОВАНИЯ ===== */
+        .booking-section {
+            background: #ecf0f1;
+            padding: 4rem 0;
+        }
+
+        .booking-section h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .success-message {
+            background: #27ae60;
+            color: white;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        /* ===== ОТЗЫВЫ ===== */
+        .reviews-section {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .reviews-section h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #f1c40f;
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .review-author {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .review-rating {
+            color: #f1c40f;
+            margin-top: 0.5rem;
+        }
+
+        /* ===== КОНТАКТЫ ===== */
+        .contact-section {
+            padding: 4rem 0;
+            background: #ecf0f1;
+        }
+
+        .contact-section h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .contact-info p {
+            margin-bottom: 1rem;
+        }
+
+        .contact-map {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .contact-map iframe {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        /* ===== ПОДВАЛ ===== */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* ===== АДАПТИВНОСТЬ ===== */
+        @media (max-width: 768px) {
+            .burger {
+                display: block;
+            }
+
+            .nav {
+                display: none;
+                width: 100%;
+            }
+
+            .nav-open {
+                display: block;
+            }
+
+            .nav ul {
+                flex-direction: column;
+                align-items: center;
+                padding: 1rem 0;
+                gap: 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .rooms-grid,
+            .reviews-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero {
+                height: 50vh;
+            }
+
+            .hero-content h1 {
+                font-size: 1.5rem;
+            }
+
+            .booking-form {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== ШАПКА ===== -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="#">Гостиница "Уют"</a>
+            </div>
+
+            <button class="burger" id="burgerBtn">☰</button>
+
+            <nav class="nav" id="navMenu">
+                <ul>
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#rooms">Номера</a></li>
+                    <li><a href="#booking">Бронирование</a></li>
+                    <li><a href="#reviews">Отзывы</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===== ГЛАВНЫЙ ЭКРАН ===== -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Добро пожаловать в гостиницу "Уют"</h1>
+                <p>Комфортный отдых в самом сердце города</p>
+                <a href="#booking" class="btn-primary">Забронировать номер</a>
+            </div>
+        </section>
+
+        <!-- ===== НОМЕРА ===== -->
+        <section id="rooms" class="rooms-section">
+            <div class="container">
+                <h2>Наши номера</h2>
+                <div class="rooms-grid">
+                    <div class="room-card">
+                        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400" alt="Стандарт" class="room-image">
+                        <div class="room-info">
+                            <h3>Стандарт</h3>
+                            <p>Уютный номер для одного или двоих гостей. Всё необходимое для комфортного проживания.</p>
+                            <div class="room-price">от 3 500 ₽/сутки</div>
+                            <a href="#booking" class="btn-secondary">Выбрать</a>
+                        </div>
+                    </div>
+
+                    <div class="room-card">
+                        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=400" alt="Люкс" class="room-image">
+                        <div class="room-info">
+                            <h3>Люкс</h3>
+                            <p>Просторный номер с панорамным видом на город. Отдельная гостиная и спальня.</p>
+                            <div class="room-price">от 7 500 ₽/сутки</div>
+                            <a href="#booking" class="btn-secondary">Выбрать</a>
+                        </div>
+                    </div>
+
+                    <div class="room-card">
+                        <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=400" alt="Семейный" class="room-image">
+                        <div class="room-info">
+                            <h3>Семейный</h3>
+                            <p>Идеально для отдыха с детьми. Две комнаты, детская кроватка, игрушки.</p>
+                            <div class="room-price">от 5 500 ₽/сутки</div>
+                            <a href="#booking" class="btn-secondary">Выбрать</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ФОРМА БРОНИРОВАНИЯ ===== -->
+        <section id="booking" class="booking-section">
+            <div class="container">
+                <h2>Забронировать номер</h2>
+                <div class="booking-form" id="bookingFormContainer">
+                    <div id="successMessage" style="display: none;" class="success-message">Заявка отправлена! Мы свяжемся с вами.</div>
+
+                    <form id="bookingForm">
+                        <div class="form-group">
+                            <label>Ваше имя *</label>
+                            <input type="text" id="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Телефон *</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="email">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Дата заезда *</label>
+                                <input type="date" id="checkIn" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Дата выезда *</label>
+                                <input type="date" id="checkOut" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Количество гостей</label>
+                                <input type="number" id="guests" min="1" max="6" value="2">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Тип номера</label>
+                                <select id="roomType">
+                                    <option value="Стандарт">Стандарт (3 500 ₽/сутки)</option>
+                                    <option value="Люкс">Люкс (7 500 ₽/сутки)</option>
+                                    <option value="Семейный">Семейный (5 500 ₽/сутки)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary" style="width: 100%;">Отправить заявку</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ОТЗЫВЫ ===== -->
+        <section id="reviews" class="reviews-section">
+            <div class="container">
+                <h2>Отзывы наших гостей</h2>
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="review-text">"Отличная гостиница! Чисто, уютно, персонал вежливый. Обязательно приедем ещё!"</div>
+                        <div class="review-author">— Анна, Москва</div>
+                        <div class="review-rating">★★★★★</div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-text">"Вкусные завтраки, удобное расположение. Номер Люкс — просто сказка. Спасибо!"</div>
+                        <div class="review-author">— Дмитрий, Санкт-Петербург</div>
+                        <div class="review-rating">★★★★★</div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-text">"Останавливались с детьми в семейном номере. Всё продумано, дети были в восторге."</div>
+                        <div class="review-author">— Елена, Краснодар</div>
+                        <div class="review-rating">★★★★☆</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== КОНТАКТЫ ===== -->
+        <section id="contacts" class="contact-section">
+            <div class="container">
+                <h2>Контакты</h2>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <p><strong>📍 Адрес:</strong> г. Пятигорск, ул. Мира, 194</p>
+                        <p><strong>📞 Телефон:</strong> <a href="tel:+79188700815">+7 (918) 870-08-15</a></p>
+                        <p><strong>✉️ Email:</strong> info@fortech.dev</p>
+                        <p><strong>🕒 Режим работы:</strong> Круглосуточно, без выходных</p>
+                        <p><strong>🌐 Сайт:</strong> fortech.dev</p>
+                    </div>
+                    <div class="contact-map">
+                        <iframe src="https://yandex.ru/map-widget/v1/?ll=43.0355,44.0488&z=12&l=map" height="250" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== ПОДВАЛ ===== -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Гостиница "Уют". Все права защищены.</p>
+            <p>Разработка: ООО «ФОРТЕХ»</p>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // Бургер-меню
+        const burgerBtn = document.getElementById('burgerBtn');
+        const navMenu = document.getElementById('navMenu');
+
+        burgerBtn.addEventListener('click', function() {
+            navMenu.classList.toggle('nav-open');
+        });
+
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    navMenu.classList.remove('nav-open');
+                }
+            });
+        });
+
+        // Форма бронирования
+        const bookingForm = document.getElementById('bookingForm');
+        const successMessage = document.getElementById('successMessage');
+
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const checkIn = document.getElementById('checkIn').value;
+            const checkOut = document.getElementById('checkOut').value;
+            const guests = document.getElementById('guests').value;
+            const roomType = document.getElementById('roomType').options[document.getElementById('roomType').selectedIndex].text;
+
+            // Проверка обязательных полей
+            if (!name || !phone || !checkIn || !checkOut) {
+                alert('Пожалуйста, заполните все обязательные поля (имя, телефон, даты заезда и выезда)');
+                return;
+            }
+
+            // Проверка дат
+            if (new Date(checkIn) >= new Date(checkOut)) {
+                alert('Дата выезда должна быть позже даты заезда');
+                return;
+            }
+
+            // Вывод в консоль
+            console.log('=== НОВАЯ ЗАЯВКА НА БРОНИРОВАНИЕ ===');
+            console.log('Имя:', name);
+            console.log('Телефон:', phone);
+            console.log('Email:', email || 'не указан');
+            console.log('Заезд:', checkIn);
+            console.log('Выезд:', checkOut);
+            console.log('Гостей:', guests);
+            console.log('Номер:', roomType);
+            console.log('======================================');
+
+            // Сообщение об успехе
+            successMessage.style.display = 'block';
+            bookingForm.reset();
+            document.getElementById('guests').value = '2';
+
+            setTimeout(function() {
+                successMessage.style.display = 'none';
+            }, 5000);
+
+            successMessage.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+        });
+
+        // Минимальные даты
+        const today = new Date().toISOString().split('T')[0];
+        const checkInInput = document.getElementById('checkIn');
+        const checkOutInput = document.getElementById('checkOut');
+
+        checkInInput.min = today;
+        checkInInput.addEventListener('change', function() {
+            checkOutInput.min = this.value;
+            if (checkOutInput.value && checkOutInput.value <= this.value) {
+                checkOutInput.value = '';
+            }
+        });
+
+        checkOutInput.min = today;
+    </script>
+</body>
+</html>
